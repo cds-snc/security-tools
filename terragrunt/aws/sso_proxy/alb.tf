@@ -77,11 +77,12 @@ resource "aws_lb_listener" "http" {
 }
 
 resource "aws_lb_listener" "https" {
+  #checkov:skip=CKV_AWS_103: Legacy ALB SSL policy is intentionally pinned for compatibility. We are using TLS13 
   load_balancer_arn = aws_lb.sso_proxy.arn
 
   port                                                           = 443
   protocol                                                       = "HTTPS"
-  ssl_policy                                                     = "ELBSecurityPolicy-FS-1-2-Res-2020-10"
+  ssl_policy                                                     = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
   certificate_arn                                                = var.hosted_zone_certificate_arn
   routing_http_response_access_control_allow_origin_header_value = "https://neo4j.${var.security_tools_domain_name}"
 
