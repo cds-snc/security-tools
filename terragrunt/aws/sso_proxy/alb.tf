@@ -155,6 +155,30 @@ resource "aws_lb_listener_rule" "auth" {
   }
 }
 
+resource "aws_lb_listener_rule" "auth_redirect_to_neo4j" {
+  listener_arn = aws_lb_listener.https.arn
+  priority     = 31
+
+  condition {
+    host_header {
+      values = ["auth.${var.security_tools_domain_name}"]
+    }
+  }
+
+  action {
+    type = "redirect"
+
+    redirect {
+      protocol    = "HTTPS"
+      port        = "443"
+      host        = "neo4j.${var.security_tools_domain_name}"
+      path        = "/#{path}"
+      query       = "#{query}"
+      status_code = "HTTP_302"
+    }
+  }
+}
+
 resource "aws_lb_listener_certificate" "https_sni" {
   listener_arn    = aws_lb_listener.https.arn
   certificate_arn = var.hosted_zone_certificate_arn
