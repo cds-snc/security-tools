@@ -76,6 +76,7 @@ resource "aws_lb_listener" "http" {
   }
 }
 
+#checkov:skip=CKV_AWS_103: Legacy ALB SSL policy is intentionally pinned for compatibility
 resource "aws_lb_listener" "https" {
   load_balancer_arn = aws_lb.sso_proxy.arn
 
