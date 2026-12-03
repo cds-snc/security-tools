@@ -76,8 +76,8 @@ resource "aws_lb_listener" "http" {
   }
 }
 
-#checkov:skip=CKV_AWS_103: Legacy ALB SSL policy is intentionally pinned for compatibility. We are using TLS13
 resource "aws_lb_listener" "https" {
+  #checkov:skip=CKV_AWS_103: Legacy ALB SSL policy is intentionally pinned for compatibility. We are using TLS13 
   load_balancer_arn = aws_lb.sso_proxy.arn
 
   port                                                           = 443
